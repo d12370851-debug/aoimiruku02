@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自我介紹</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background-color: #b5c6d4;
+            text-align: center; 
+        }
+
+        .container {
+            max-width: 1024px; 
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px; 
+        }
+
+        nav {
+            flex: 1 0 100%;
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: rgb(232, 235, 241);
+            border-radius: 8px;
+        }
+
+        /* --- 導覽列連結樣式 --- */
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin: 0 15px;
+            font-weight: bold;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #254569;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* --- 核心區塊樣式 (已改為 a 標籤適用) --- */
+        .block {
+            text-decoration: none; /* 移除超連結預設底線 */
+            color: inherit;        /* 移除超連結預設藍色 */
+            border: 2px solid #333;
+            height: 200px; 
+            background-color: white;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.4s ease;
+            position: relative; 
+            overflow: hidden;
+            
+            /* 背景圖片與遮罩 */
+            background-image: linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.5)), var(--bg-url);
+            background-size: cover;
+            background-position: center;
+            cursor: pointer; /* 滑鼠移上去顯示手指形狀 */
+        }
+
+        /* 滑鼠移入效果 */
+        .block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            background-image: linear-gradient(rgba(255,255,255,0), rgba(255,255,255,0)), var(--bg-url);
+        }
+
+        /* 文字浮現效果 */
+        .block h4 {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.4s ease;
+            margin: 0;
+            z-index: 2;
+            background-color: rgba(37, 69, 105, 0.85);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: 1px solid white;
+        }
+
+        .block:hover h4 {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* --- 寬度與高度設定 --- */
+        .a { flex: 1 0 100%; height: 400px; }
+        .b { flex: 1 0 calc(70% - 10px); }
+        .c { flex: 1 0 calc(30% - 10px); }
+
+        /* RWD 響應式調整 */
+        @media screen and (max-width: 800px) {
+            .b, .c{ flex: 1 0 calc(50% - 10px); }
+            .a { height: 300px; }
+        }
+
+        @media screen and (max-width: 500px) {
+            .b, .c{ flex: 1 0 100%; }
+        }
+    </style>
+</head>
+<body>
+    <h1 style="color: #254569;">自我介紹</h1>
+    
+    <div class="container">
+        <nav>
+            <a href="works.html">作品集</a>
+            <a href="index.html">首頁</a>
+            <a href="about.html">關於我</a>
+        </nav>
+
+        <a href="index.html" class="block a" style="--bg-url: url('ロウワー.jpg');">
+            <h4>✟ 首頁 ✟</h4>
+        </a>
+
+        <a href="works.html" class="block b" style="--bg-url: url('転生林檎.jpg');">
+            <h4>作品集</h4>
+        </a>
+
+        <a href="about.html" class="block c" style="--bg-url: url('21545143.13.jpg');">
+            <h4>關於我</h4>
+        </a>
+    </div> </body>
+</html>
