@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>點擊！</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            font-family: sans-serif;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        /* 這是我們的小圓球 */
+        #colorCircle {
+            width: 150px;
+            height: 150px;
+            background-color: #3498db;
+            border-radius: 50%; /* 變成圓形 */
+            cursor: pointer;
+            border: none;
+            outline: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.1s, background-color 0.3s;
+        }
+
+        /* 點擊時的縮放效果 */
+        #colorCircle:active {
+            transform: scale(0.9);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>點擊圓球</h1>
+    <button id="colorCircle"></button>
+
+    <script>
+        const circle = document.getElementById('colorCircle');
+        const colorText = document.getElementById('colorCode');
+
+        // 隨機顏色產生器
+        function getRandomColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+
+        // 點擊事件監聽
+        circle.addEventListener('click', () => {
+            const newColor = getRandomColor();
+            
+            // 改變背景顏色
+            circle.style.backgroundColor = newColor;
+            
+            // 顯示色碼
+            colorText.innerText = newColor;
+        });
+    </script>
+</body>
+</html>
